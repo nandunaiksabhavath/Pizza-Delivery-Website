@@ -1,0 +1,35 @@
+{
+  "name": "oven-and-crust",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c yellow,cyan \"node --watch server/index.js\" \"vite --config client/vite.config.js\"",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:mongo": "node --test tests/mongo.integration.js",
+    "seed:admin": "node server/seed-admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "concurrently": "9.2.1",
+    "dotenv": "17.2.3",
+    "express": "5.1.0",
+    "express-rate-limit": "8.1.0",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "9.0.2",
+    "mongodb": "6.21.0",
+    "node-cron": "4.2.1",
+    "nodemailer": "7.0.10",
+    "razorpay": "2.9.6",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.1.1",
+    "vite": "7.2.2",
+    "mongodb-memory-server-core": "10.3.0"
+  }
+}
