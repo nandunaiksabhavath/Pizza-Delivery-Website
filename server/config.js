@@ -5,7 +5,9 @@ export function loadConfig(env=process.env){
   const connected=env.APP_MODE==='connected';
   if(env.APP_MODE && !['demo','connected'].includes(env.APP_MODE)) throw new Error('APP_MODE must be demo or connected.');
   const config={
-    connected, port:Number(env.PORT||4000), frontendUrl:env.FRONTEND_URL||'http://localhost:5173',
+    connected, port:Number(env.PORT||4000), frontendUrl: env.FRONTEND_URL ||
+             env.RENDER_EXTERNAL_URL ||
+             'http://localhost:5173',
     demoPath:resolve(env.DEMO_DATA_PATH||'data/demo.json'), mongoUri:env.MONGODB_URI||'mongodb://127.0.0.1:27017',
     mongoDb:env.MONGODB_DB||'oven_and_crust', jwtSecret:env.JWT_SECRET||randomBytes(48).toString('hex'),
     cookieSecure:env.COOKIE_SECURE==='true', adminEmail:env.ADMIN_EMAIL||(connected?'':'admin@oven.test'),

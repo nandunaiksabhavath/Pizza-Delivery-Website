@@ -10,7 +10,13 @@ try {
   await seedAdmin(store,config);
   const mailer=makeMailer(config),payments=makePayments(config),checkLowStock=createStockChecker(store,mailer,config);
   const app=createApp({store,config,mailer,payments,checkLowStock});
-  const server=app.listen(config.port,'127.0.0.1',()=>console.log(`Oven & Crust API: http://localhost:${config.port} (${config.connected?'connected':'demo'} mode)`));
+  const server = app.listen(
+    config.port,
+    config.connected && process.env.RENDER === 'true'
+        ? '0.0.0.0'
+        : '127.0.0.1',
+    () => console.log("Server started successfully")
+);
   const job=cron.schedule(config.alertCron,()=>checkLowStock().catch(()=>console.error('Scheduled stock check failed.')));
   const stop=()=>{job.stop();server.close(async()=>{await store.close();process.exit(0);});};
   process.on('SIGINT',stop);process.on('SIGTERM',stop);
